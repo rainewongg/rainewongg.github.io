@@ -1,0 +1,256 @@
+<!doctype html>
+<html class="no-js" lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* Switch to the scripted layout, with a failsafe: if script.js has not finished setting up
+       a few seconds after the page is parsed, fall back to the plain static page. */
+    (function (d) {
+      var h = d.documentElement;
+      h.classList.replace('no-js', 'js');
+      function arm() {
+        setTimeout(function () {
+          if (!h.classList.contains('ready')) h.classList.replace('js', 'no-js');
+        }, 3000);
+      }
+      if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', arm); else arm();
+    })(document);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Raine — frequently elsewhere</title>
+  <meta name="description" content="Raine — data scientist in London. Complicated models, counter seats, big mountains, and a window seat to wherever’s next.">
+  <link rel="canonical" href="https://rainewongg.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rainewongg.github.io/">
+  <meta property="og:title" content="Raine — frequently elsewhere">
+  <meta property="og:description" content="Data science, very good meals, and the great outdoors.">
+  <meta property="og:image" content="https://rainewongg.github.io/assets/raine-window-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An illustrated aircraft window looking out over snowy mountains, with the name Raine.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Raine — frequently elsewhere">
+  <meta name="twitter:description" content="Data science, very good meals, and the great outdoors.">
+  <meta name="twitter:image" content="https://rainewongg.github.io/assets/raine-window-social.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/alps.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/wing-cutout.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the good bit</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Raine, back to top">R<span>.</span></a>
+    <button class="card-open" type="button" aria-haspopup="dialog" aria-controls="business-card" aria-label="Business card">Card</button>
+    <span class="header-note"><i aria-hidden="true"></i> Usually up for something</span>
+  </header>
+
+  <dialog class="card-dialog" id="business-card" aria-labelledby="card-name">
+    <button class="card-close" type="button" aria-label="Close business card">×</button>
+    <div class="card">
+      <div class="card-body">
+        <span class="card-monogram" aria-hidden="true">R<span>.</span></span>
+        <p class="card-name" id="card-name">Raine Wong<span>.</span></p>
+        <p class="card-role">Data Scientist · London</p>
+        <hr class="card-rule">
+        <ul class="card-links">
+          <li><span class="card-label">Web</span><a href="https://rainewongg.github.io/">rainewongg.github.io</a></li>
+          <li><span class="card-label">LinkedIn</span><a href="https://www.linkedin.com/in/wongraine/">linkedin.com/in/wongraine</a></li>
+          <li><span class="card-label">GitHub</span><a href="https://github.com/rainewongg">github.com/rainewongg</a></li>
+        </ul>
+      </div>
+      <figure class="card-qr">
+        <svg viewBox="-3 -3 35 35" role="img" aria-label="QR code linking to rainewongg.github.io" shape-rendering="crispEdges">
+          <path d="M0 0h7v1h-7zM9 0h3v1h-3zM13 0h1v1h-1zM16 0h4v1h-4zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM14 1h4v1h-4zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h5v1h-5zM16 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h7v1h-7zM18 3h3v1h-3zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM17 5h4v1h-4zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM11 7h1v1h-1zM13 7h2v1h-2zM16 7h4v1h-4zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h2v1h-2zM24 8h1v1h-1zM27 8h1v1h-1zM4 9h2v1h-2zM8 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM20 9h3v1h-3zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h1v1h-1zM5 10h2v1h-2zM8 10h1v1h-1zM11 10h3v1h-3zM17 10h2v1h-2zM21 10h2v1h-2zM26 10h3v1h-3zM5 11h1v1h-1zM8 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM2 12h5v1h-5zM8 12h3v1h-3zM16 12h3v1h-3zM20 12h3v1h-3zM25 12h1v1h-1zM27 12h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h3v1h-3zM11 13h3v1h-3zM15 13h2v1h-2zM20 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h5v1h-5zM8 14h2v1h-2zM12 14h1v1h-1zM14 14h4v1h-4zM20 14h6v1h-6zM27 14h2v1h-2zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h2v1h-2zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h2v1h-2zM16 15h2v1h-2zM20 15h1v1h-1zM22 15h4v1h-4zM27 15h1v1h-1zM6 16h2v1h-2zM10 16h2v1h-2zM14 16h2v1h-2zM17 16h1v1h-1zM19 16h4v1h-4zM25 16h1v1h-1zM27 16h2v1h-2zM1 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h2v1h-2zM14 17h2v1h-2zM21 17h2v1h-2zM25 17h2v1h-2zM28 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM5 18h3v1h-3zM12 18h2v1h-2zM18 18h1v1h-1zM21 18h1v1h-1zM23 18h2v1h-2zM27 18h2v1h-2zM1 19h3v1h-3zM8 19h1v1h-1zM10 19h1v1h-1zM15 19h1v1h-1zM17 19h2v1h-2zM20 19h1v1h-1zM22 19h2v1h-2zM25 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h2v1h-2zM6 20h1v1h-1zM11 20h1v1h-1zM16 20h2v1h-2zM20 20h5v1h-5zM8 21h3v1h-3zM12 21h2v1h-2zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM9 22h3v1h-3zM14 22h4v1h-4zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM12 23h3v1h-3zM16 23h3v1h-3zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM12 24h1v1h-1zM14 24h5v1h-5zM20 24h5v1h-5zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM14 25h2v1h-2zM20 25h1v1h-1zM23 25h2v1h-2zM26 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM13 26h2v1h-2zM16 26h2v1h-2zM19 26h2v1h-2zM23 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM14 27h2v1h-2zM17 27h4v1h-4zM22 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM11 28h4v1h-4zM16 28h1v1h-1zM18 28h3v1h-3zM24 28h2v1h-2zM27 28h2v1h-2z"/>
+        </svg>
+        <figcaption>Scan to open</figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <aside class="journey-rail" aria-hidden="true">
+    <span class="journey-code">LHR</span>
+    <div class="journey-track"><i></i></div>
+    <span class="journey-chapter">WINDOW SEAT</span>
+  </aside>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="stage">
+        <div class="hero-copy">
+          <p class="eyebrow">London · data scientist · frequently elsewhere</p>
+          <h1 id="hero-title">Raine<span>.</span></h1>
+          <p class="hero-intro">Hello, welcome to my page! I’m a data scientist in London. I love good food, being outdoors, and travelling somewhere new.</p>
+          <div class="hero-links" role="group" aria-label="Profile links">
+            <a href="https://github.com/rainewongg">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/wongraine/">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <figure class="window-figure" aria-label="An illustrated aircraft window; the view changes as you scroll">
+          <div class="window" id="window-scene">
+            <div class="window-tilt">
+              <div class="window-view">
+                <div class="window-scenery">
+                  <div class="vistas">
+                    <img class="vista vista-alps" src="assets/alps.webp" alt="" width="2000" height="990" fetchpriority="high">
+                    <img class="vista vista-london" src="assets/london.webp" alt="" width="2000" height="990" decoding="async">
+                    <img class="vista vista-hk" src="assets/hong_kong.webp" alt="" width="2000" height="990" decoding="async">
+                  </div>
+                </div>
+                <img class="scene scene-food" data-scene="food" src="assets/food.webp" alt="" width="1328" height="1980" decoding="async">
+                <img class="scene scene-ski" data-scene="ski" src="assets/raine-ski-2.webp" alt="Line illustration of Raine skiing in her white jacket" width="1328" height="1980" decoding="async">
+                <img class="scene scene-japan" data-scene="japan" src="assets/mt_fuji.webp" alt="" width="1328" height="1980" decoding="async">
+                <img class="scene scene-seaside" data-scene="seaside" src="assets/seaside.webp" alt="" width="1328" height="1980" decoding="async">
+                <img class="window-wing" src="assets/wing-cutout.webp" alt="" width="1328" height="1980" decoding="async">
+              </div>
+              <!-- WINDOW-FRAME:START -->
+<svg class="window-frame" viewBox="0 0 1328 1980" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<defs>
+<path id="wf-d1" d="M701.2 372.5c10.6 .9 28.3 2.5 42.2 5.2s27.7 6.3 41.1 10.7s26.6 9.6 39.4 15.6s28.1 14.8 37.2 20.1s11.9 7.6 17.6 11.6s11.4 8.3 16.9 12.6s10.8 8.8 16 13.5s8.1 6.8 15.2 14.5s19 20.5 27.5 31.4s16.3 22.4 23.6 33.9s13.9 23.4 20 35.2s9.7 18.1 16.7 35.7s18.2 47.2 25.3 69.7s12.4 44.5 17.3 65.5s7.6 32.3 12.1 60.7s11.5 74.4 15.1 109.8s5.6 68.3 6.3 102.7s.3 67.6-1.9 103.8s-7.9 83.9-11.6 113.3s-6.1 41.2-10.5 63.3s-9.2 45.3-15.9 69.2s-17.4 55.6-24.2 74.4s-10.4 25.6-16.5 38.3s-12.7 25.6-20.1 37.9s-15.5 24.6-24.4 36s-21.4 24.6-28.9 32.4s-10.6 9.8-16.1 14.4s-8 7.3-17 13.1s-27.4 16.7-36.8 21.8s-12.9 6-19.5 8.7s-9.8 4.4-20 7.3s-30.9 7.9-41.3 10.1s-14.1 2.2-21.1 2.9s-14.1 1.2-21.2 1.5s-14.2 .2-21.3 0s-10.7 0-21.2-1.3s-28.2-3.6-42-6.7s-27.5-7-40.8-11.6s-26.4-10-39.1-16s-27.9-14.7-37-19.9s-11.8-7.5-17.5-11.4s-11.3-8-16.8-12.2s-10.9-8.7-16.1-13.2s-8-6.6-15.2-14s-19.2-20-27.8-30.6s-16.5-21.8-23.9-33.1s-14-23.2-20.2-34.9s-9.7-17.9-16.7-35.4s-18.3-47.1-25.4-69.6s-12.5-44.4-17.5-65.3s-8-32-12.6-60.4s-11.6-74.5-15-110s-4.8-68.4-5.3-102.8s1.1-77.2 2.1-103.7s1.9-36.2 3.6-55.1s4-38.1 6.8-58.5s5.9-41.5 10.2-63.7s8.8-45.7 15.6-69.6s17.8-55.3 24.9-73.8s11-24.9 17.4-37.1s15.6-27 21.1-35.9s7.9-11.6 12.1-17.2s6.1-8.8 13.2-16.6s21.7-23 29.3-30.4s10.5-9.5 16-13.9s8.1-6.9 16.9-12.7s26.9-17 36.1-22.3s12.6-6.5 19.1-9.4s9.6-4.7 19.6-8.2s30.4-9.8 40.6-12.6s13.8-3 20.8-4.2s14.1-2.1 21.1-2.7s14.1-1 21.2-1.1s10.6-.6 21.2 .3z"/>
+<path id="wf-d2" d="M701.2 248.7c33.4 1.8 67.7 7.1 99.4 17.5s63 26.2 90.8 44.8s53.7 42.3 76.1 66.9s41.8 52.8 58.4 80.5s29.8 57.5 41.2 85.7s19.8 56.7 27.2 83.7s12.5 53.2 17.2 78.2s7.9 48.8 10.9 71.7s5.2 44.6 7.1 65.8s3 31.9 4.2 61.5s3.2 77.3 3 115.9s-2.5 86.1-3.9 115.6s-2.6 40.2-4.6 61.3s-4.4 42.5-7.4 65.3s-6.3 46.3-10.8 71.4s-9.2 51.6-16.2 79s-18.5 63.7-25.7 85.5s-10.9 30.1-17.4 45s-15.9 33.7-21.7 44.6s-8.8 13.7-13.3 20.6s-6.5 10.7-14 21s-19.9 27.8-31.2 40.7s-26.9 27.7-36.3 36.4s-13.2 10.8-20 15.8s-13.9 9.7-21.1 14s-14.6 8.3-22.1 11.9s-15.2 6.9-23 9.8s-15.7 5.4-23.7 7.6s-16.1 4.1-24.2 5.7s-16.3 2.7-24.5 3.7s-16.5 1.6-24.8 2.1s-16.5 .7-24.8 .7s-12.4 .2-24.8-.7s-33-2.3-49.3-4.6s-32.6-5.2-48.6-8.9s-31.8-8.1-47.3-13.4s-34.3-13.4-45.5-18.3s-14.7-7.1-21.9-11s-11-5.5-21.2-12.1s-30.2-20.5-40-27.7s-12.7-10.1-18.8-15.3s-9.3-7.7-17.8-16.2s-25-26-33-34.8s-10.3-11.8-15.1-18.1s-9.3-13-13.6-19.7s-8.4-13.5-12.4-20.3s-6.2-10.1-11.6-20.4s-14.3-27.4-20.6-41.1s-9.9-20.9-17.2-41.2s-19.1-54.3-26.7-80.5s-12-40.1-19-76.5s-17.5-96-23-142.2s-8-101-9.8-134.7s-1.3-44.9-1.2-67.7s.8-45.7 2-69.4s2.7-47.7 5-72.8s4.8-50.9 8.8-77.6s8.7-54.4 15.5-82.6s14.6-57.8 25.4-86.8s23.3-59.4 39.2-87.5s34.7-56.5 56.5-81.3s47-48.3 74.2-67.3s57.9-34.4 88.9-46.5s64.3-20.6 97.3-26.1s67.4-8.4 100.8-6.6z"/>
+<path id="wf-d3" d="M701.2 164.1c37 3 74.9 9.5 110 21.3s69.7 29 100.6 49.4s59.6 46.4 84.7 73.2s46.9 57.5 65.7 87.7s33.9 62.5 47 93.4s23 62.3 31.7 92.1s15 58.8 20.6 86.5s8.6 42.8 12.9 80s10.1 97.5 12.8 143s3.5 86.9 3.2 130.2s-3.2 96.6-4.9 129.7s-2.9 45.1-5.2 68.7s-6.4 54.4-8.9 73s-3.8 25.5-6 38.7s-2.7 19.3-7.1 40.6s-11.1 56.9-19.3 87s-21.6 70-30 93.7s-12.6 32.5-20.1 48.7s-18.3 36.4-24.8 48.4s-9.5 15.6-14.4 23.5s-7 12.1-15.3 23.7s-22 31.2-34.4 45.6s-25.8 28.4-40.1 40.8s-29.6 23.8-45.5 33.4s-37.4 18.8-50.1 24.3s-17.4 6.1-26.3 8.5s-17.9 4.5-26.9 6.2s-18.2 3.1-27.3 4.2s-18.3 1.8-27.5 2.3s-18.3 .7-27.5 .7s-13.9 .3-27.6-.6s-41.2-3.5-54.8-5s-18.1-2.6-27.1-4.2s-13.6-2-26.9-5.4s-39.6-10.7-52.7-14.7s-17.2-6-25.6-9.4s-16.8-7.1-25-10.9s-16.3-7.9-24.3-12.2s-15.8-8.9-23.5-13.7s-15.2-9.8-22.6-15s-11.3-7.5-21.7-16.1s-30.7-26.3-40.6-35.4s-12.6-12.6-18.7-19s-12.1-13-17.8-19.7s-11.3-13.5-16.7-20.4s-10.5-14.1-15.5-21.2s-9.8-14.4-14.4-21.7s-7.1-10.9-13.3-22.1s-16.4-29.9-23.7-44.9s-13.8-30.3-19.9-45.3s-11.6-30.1-16.8-44.9s-9.9-29.5-14.3-44s-8.5-28.9-12.2-43.1s-5.9-21.5-10.2-42s-11.3-54.8-15.9-81.3s-8.4-52.2-11.7-77.9s-5.7-50.8-7.8-76.1s-3.4-50.2-4.5-75.5s-1.8-50.6-1.9-76.4s.4-51.8 1.6-78.6s2.9-54 5.4-82.4s5.3-57.6 9.9-87.8s10-61.5 18-93.2s17.2-64.7 29.8-97s27.2-65.8 45.5-97s39.7-62.6 64.4-90s53.2-53.5 83.8-74.4s65-38.1 99.9-50.9s72.5-21 109.5-25.8s75.3-6.3 112.3-3.3z"/>
+<path id="wf-d4" d="M701.2 152.8c37.6 3 75.9 9.5 111.5 21.3s70.7 29.1 102.1 49.6s60.6 46.5 86.2 73.5s47.8 57.8 67.1 88.2s34.9 63 48.4 94.3s23.7 63 32.7 93.2s15.4 59.8 21.2 88s8.9 43.5 13.3 81.4s10.6 99.3 13.3 145.7s3.4 88.7 3.1 132.9s-1.5 86.3-4.7 132.4s-10 106.8-14.6 144.4s-7.7 52.8-13.3 81s-14.4 65.8-20.1 88.3s-8.6 31.1-13.8 46.9s-10.8 32-17.1 48.2s-13.1 32.8-20.8 49.1s-18.8 36.6-25.5 48.7s-9.7 15.7-14.8 23.6s-10.3 15.9-15.7 23.7s-11 15.7-16.9 23.3s-8.4 11.9-18.3 22.5s-26.4 28.5-40.9 40.9s-34.4 25.5-46.3 33.3s-16.5 9.3-25 13.3s-17.1 7.7-25.9 10.9s-17.7 6-26.7 8.4s-18.1 4.5-27.2 6.2s-18.3 3-27.6 4.1s-18.6 1.7-27.9 2.2s-18.6 .7-27.9 .7s-14 .2-27.9-.8s-41.7-3.5-55.5-5.1s-18.3-2.7-27.4-4.3s-13.8-2-27.2-5.4s-40.1-10.8-53.3-14.8s-17.4-6.1-26-9.5s-17-7-25.3-10.9s-16.5-8-24.6-12.3s-16.1-8.9-23.9-13.7s-15.4-9.8-22.9-15s-11.5-7.6-22.1-16.2s-31.2-26.4-41.2-35.5s-12.9-12.6-19.1-19.1s-9.6-9.6-18.1-19.9s-24.8-31.6-32.7-42.2s-10-14.3-14.8-21.6s-7.5-10.7-13.9-21.9s-17.1-30-24.6-45.1s-14.2-30.5-20.5-45.7s-12-30.4-17.3-45.5s-10.1-30.1-14.6-44.8s-8.6-29.3-12.4-43.7s-6-21.9-10.5-42.8s-11.7-55.6-16.4-82.6s-8.5-53.2-11.7-79.4s-5.5-51.8-7.6-77.5s-3.7-51.1-4.8-76.8s-1.8-51.4-1.8-77.7s.9-59.9 1.5-80.1s1.2-27.3 2.1-41.3s.8-20.6 3.1-42.6s5.5-58.6 10.4-89.2s10.5-62.3 18.7-94.5s17.7-65.7 30.6-98.5s28-66.5 46.7-98s40.6-63.2 65.7-90.8s54.1-53.9 85.2-74.9s66.1-38.3 101.5-51.2s73.4-21 110.9-25.9s76.3-6.4 113.8-3.4z"/>
+<path id="wf-d5" d="M701.2 125.3c38.8 3 78.3 9.4 115.1 21.2s73.3 28.9 105.9 49.6s63.1 47.1 89.8 74.5s50.2 58.9 70.4 90.1s36.8 64.7 51.1 96.9s25.1 65 34.7 96.3s16.5 61.9 22.6 91.3s10.4 57.6 14.2 84.8s6.4 53.2 8.8 78.5s4.3 49.5 5.8 73.5s2.4 47 2.9 70.2s1 34.2 .2 68.7s-1.4 90.2-4.8 138.4s-10.6 111.7-15.6 150.9s-8.3 54.9-14.2 84.3s-15.2 68.5-21.2 92s-9.1 32.4-14.5 48.9s-11.2 33.3-17.9 50.1s-13.9 34.1-22 50.9s-19.8 37.8-26.9 50.2s-10.3 16-15.7 24s-7.7 12.3-16.7 24.1s-23.8 31.9-37.1 46.5s-31.7 31.4-42.8 41.2s-15.4 12.2-23.5 17.8s-16.4 10.9-24.9 15.7s-17.1 9.2-25.9 13.2s-17.8 7.6-26.9 10.8s-18.4 5.9-27.7 8.3s-18.7 4.4-28.2 6.1s-19 3-28.6 4s-19.1 1.7-28.7 2.1s-19.3 .6-28.9 .6s-14.4 .2-28.8-.8s-43-3.6-57.3-5.2s-19-2.7-28.4-4.3s-14.2-2-28.1-5.4s-41.5-10.8-55.2-14.9s-18-6.1-26.9-9.5s-17.6-7-26.2-10.9s-17.2-8.1-25.6-12.5s-16.7-9.1-24.8-13.9s-16.1-9.9-23.9-15.2s-12-7.7-23-16.5s-32.4-26.9-42.9-36.2s-13.5-12.9-20-19.6s-12.7-13.5-18.8-20.4s-12-14.1-17.7-21.3s-11.2-14.6-16.5-22s-10.5-14.9-15.5-22.4s-7.8-11.2-14.4-22.8s-17.7-31-25.5-46.7s-14.9-31.7-21.5-47.5s-12.4-31.5-18-47.1s-10.6-31.1-15.4-46.4s-9.1-30.3-13.1-45.3s-6.3-22.7-11-44.4s-12.2-57.7-17.1-85.8s-8.8-55.4-12.2-82.6s-6-53.8-8.1-80.6s-3.7-53.1-4.8-79.9s-1.7-53.5-1.7-80.8s1-62.2 1.6-83.2s1.4-28.5 2.3-43s.9-21.4 3.3-44.2s6-60.8 11.1-92.5s11.1-64.6 19.8-97.9s18.8-67.9 32.3-101.7s29.3-68.6 48.9-100.9s42.5-64.8 68.7-93s56.3-54.9 88.6-76.3s68.5-39.1 105.1-52.2s75.9-21.5 114.5-26.5s78.6-6.4 117.4-3.4z"/>
+<path id="wf-g3" d="M701.2 178.1c18.4 1.5 41.2 5.2 54.8 7.5s18 4 26.9 6.4s13.5 3.1 26.4 8.1s34.5 13.3 50.9 21.7s32.4 18 47.5 28.5s29.7 22.1 43.4 34.3s26.8 25.3 39 38.8s23.7 27.8 34.3 42.2s20.5 29.2 29.6 44.2s17.4 30.3 25.1 45.5s14.7 30.6 21.1 45.7s12 30.2 17.3 45.1s8.5 22.8 14.3 44.2s15.1 57.1 20.8 84.2s8.8 41.8 13.1 78.2s9.9 95.7 12.5 140.4s3.3 85.3 2.9 127.8s-1.9 82.9-5.1 127.2s-6.2 88.6-14 138.8s-22.1 120.1-32.5 162.3s-21.7 67.7-30 90.7s-12.6 31.5-20 47.1s-15.6 31.3-24.5 46.7s-21.6 34.2-29.1 45.6s-10.5 15.2-16.1 22.6s-8.1 11.5-17.5 21.7s-28.9 30.3-39 39.8s-14.2 11.9-21.6 17.3s-10.9 8.8-22.8 15.3s-32 17.4-48.8 23.8s-34.3 11.1-51.8 14.7s-35.5 5.5-53.3 6.7s-35.9 1.1-53.8 .4s-35.8-2.2-53.5-4.5s-35.3-5.2-52.7-9.1s-34.7-8.6-51.5-14.2s-33.5-12.2-49.5-19.7s-31.6-16.1-46.6-25.4s-29.5-19.6-43.3-30.5s-27-22.6-39.5-34.7s-24.5-24.7-35.7-37.8s-21.6-26.7-31.4-40.6s-18.8-28.2-27.2-42.6s-16.1-29.1-23.3-43.7s-11.3-22.2-19.7-44s-22-58.3-30.9-86.6s-14.1-43.2-22.3-83s-20.5-105.1-27.1-155.8s-10.2-98.4-12.3-148.5s-3.1-98.9-.6-152s10.1-123.5 15.7-166.4s10.3-59.9 18.2-90.8s21.2-70.9 29.4-94.6s12.7-32 20.1-47.8s15.5-31.7 24.3-47.2s18.4-30.8 28.8-45.6s21.6-29.4 33.6-43.2s24.8-27.1 38.4-39.5s28-24.2 43-34.8s30.9-20.3 47.2-28.9s33.3-16.1 50.5-22.5s35-11.8 52.9-16.2s36.2-7.8 54.5-10.2s36.8-3.9 55.2-4.4s36.9-.2 55.3 1.3z"/>
+<path id="wf-g2" d="M701.2 270.3c32.5 1.6 65.8 6.2 96.7 15.9s61.5 24.6 88.8 42.3s57.1 47.1 74.7 64.1s21.4 24.7 31 37.7s15.4 19.5 26.6 40.1s29.4 55.7 40.7 83.2s19.8 55.3 27.2 81.6s12.7 52 17.4 76.4s7.3 37.6 11.1 70.1s9.1 85.2 11.6 125.1s3.3 76.1 3.2 114.1s-1.1 74.2-3.8 113.9s-5.8 79.1-12.2 124.5s-17.8 109.4-26.4 148.1s-18.4 62.8-25.5 84.1s-10.7 29.4-17.2 44s-8.4 23-21.7 43.5s-42.4 60.5-58 79.6s-23.1 24.5-35.8 35.1s-30 21.9-40.4 28.6s-14.4 7.9-21.8 11.4s-10.9 5.6-22.5 9.3s-31 9.6-46.9 12.7s-32.2 4.7-48.3 5.6s-32.4 .8-48.5 .1s-32.2-2.1-48.2-4.2s-31.9-4.8-47.6-8.3s-31.3-7.7-46.5-12.7s-30.2-10.8-44.7-17.5s-28.6-14.2-42.2-22.4s-26.8-17.3-39.4-27s-24.6-20.1-35.9-31s-22.1-22.3-32.2-34.2s-19.5-24.3-28.1-37.2s-13.4-19.9-23.5-40s-26.3-54.2-36.9-80.8s-18.8-53.1-26.4-78.7s-12-39.2-18.9-74.9s-17.4-94.1-22.8-139.4s-8.2-87.7-9.7-132.2s-2-87.7 .5-134.7s9.3-109.2 14.3-147.2s8.7-53.2 15.5-80.8s18.1-63.5 25.2-84.8s11-28.8 17.4-43s8.4-22.1 21.3-42.3s34.3-54.9 55.8-78.7s46.4-46.4 73.1-64.4s56.8-32.4 87.1-43.8s62.7-19.4 94.8-24.5s65.6-8 98-6.4z"/>
+<path id="wf-lipL" d="M-320 360L292 351.3C507.3 348.2 722.7 319.2 938 268.4L1650 100.3V-1500H-320z"/>
+<path id="wf-lipU" d="M-320 353.3L292 340C506 335.4 720 307.1 934 257.8L1650 92.9V-1500H-320z"/>
+<path id="wf-lens" d="M673.4 228.9c-4 .2-8 .5-12 .6s-9.2-.2-12.3 0s-4 .8-6 1s-3.1-.2-6.2 0s-6.2 .5-12.3 1s-16.1 1.2-24.2 2s-16.3 1.9-24.5 2.9s-16.3 2-24.5 3.3s-16.4 2.7-24.5 4.3s-16.2 3.2-24.3 5.1s-18.4 4.7-24.5 6.4s-9 2.9-12 4.1s-4.2 1.6-5.9 3s-3.5 3.5-4.5 5.4s-1.5 4-1.7 6s0 4.2 .4 6.3s1.2 4.6 1.9 6s1.3 1.9 2.2 2.4s1.6 .5 3.1 .6s4 0 6 0s3.2 0 6.3 0s9.2 .2 12.2 0s3.9-.8 6-1s3.2 .2 6.3 0s9.2-.8 12.2-1s4 .2 6 0s3-.6 6-.9s6.2-.4 12.3-.9s12.3-1 24.5-2.2s32.4-3.2 48.7-5.2s36.8-5 49-6.8s16.2-2.5 24.3-3.9s18.4-3.2 24.5-4.4s9-1.8 12-2.5s4.5-1.1 6-1.5s2-.5 2.9-1.1s1.8-1.7 2.3-2.6s.6-2 .8-3s.7-1.5 .6-3s-.4-4.3-.9-6.3s-1.1-4.2-2.3-6s-2-3.6-4.9-4.9s-8.2-2.1-12.3-2.6s-9.2 .1-12.2-.1s-4-.8-6-.9s-3.2-.1-6.3 0s-8.2 .2-12.2 .4z"/>
+<path id="wf-inner" d="M452 287.3C459.8 284.8 483.2 276.2 498.7 272.1C514.2 268 529.8 265.3 545.3 262.7C560.8 260.1 576.4 258.2 592 256.5C607.6 254.8 623.2 253.2 638.7 252.3C654.2 251.4 669.8 250.6 685.3 251C700.8 251.4 724.2 254.2 732 254.8"/>
+<clipPath id="wf-rim"><use href="#wf-d3"/></clipPath>
+<clipPath id="wf-lenc"><use href="#wf-lens"/></clipPath>
+<mask id="wf-glass" maskUnits="userSpaceOnUse" x="0" y="0" width="1328" height="1980"><rect width="1328" height="1980" fill="#fff"/><use href="#wf-d1" fill="#000"/></mask>
+<mask id="wf-rev" maskUnits="userSpaceOnUse" x="0" y="0" width="1328" height="1980"><use href="#wf-d3" fill="#fff"/><use href="#wf-g3" fill="#000"/></mask>
+<linearGradient id="wf-sf" gradientUnits="userSpaceOnUse" x1="0" y1="-1300" x2="0" y2="330"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fafafc"/></linearGradient>
+</defs>
+<g aria-hidden="true">
+<g mask="url(#wf-glass)">
+<use href="#wf-d4" fill="#c3c3c9"/>
+<use href="#wf-d3" fill="#fefffe"/>
+<use href="#wf-d2" fill="#cecdd3"/>
+<use href="#wf-g2" fill="#f0f1f1"/>
+</g>
+<use href="#wf-d2" fill="none" stroke="#393c48" stroke-width="4.059999942779541"/>
+<use href="#wf-d1" fill="none" stroke="#393c48" stroke-width="5.880000114440918"/>
+</g>
+<g class="shade" clip-path="url(#wf-rim)">
+<g class="shade-body">
+<g aria-hidden="true">
+<use href="#wf-lipL" fill="none" stroke="#716f80" stroke-opacity=".3" stroke-width="14" transform="translate(0 9)"/>
+<use href="#wf-lipL" fill="#d7d7dc" stroke="#393c48" stroke-width="5.6" stroke-linejoin="round"/>
+<use href="#wf-lipU" fill="url(#wf-sf)" stroke="#393c48" stroke-width="1.4"/>
+<g fill="none" stroke="#ececf1" stroke-width="2">
+<use href="#wf-lipU" transform="translate(0 -190)"/>
+<use href="#wf-lipU" transform="translate(0 -430)"/>
+</g>
+</g>
+<g class="shade-handle" aria-hidden="true">
+<rect x="420" y="190" width="340" height="125" fill="#fff" fill-opacity="0" pointer-events="all"/>
+<g aria-hidden="true">
+<use class="handle-ring" href="#wf-lens" fill="none" stroke="#2f6df6" stroke-width="10" stroke-linejoin="round" opacity="0"/>
+<use href="#wf-lens" fill="#d1d2d7" transform="translate(0 8)"/>
+<use href="#wf-lens" fill="#c7c8ce"/>
+<g clip-path="url(#wf-lenc)"><path d="M452 287.3C459.8 284.8 483.2 276.2 498.7 272.1C514.2 268 529.8 265.3 545.3 262.7C560.8 260.1 576.4 258.2 592 256.5C607.6 254.8 623.2 253.2 638.7 252.3C654.2 251.4 669.8 250.6 685.3 251C700.8 251.4 724.2 254.2 732 254.8V120H452 z" fill="#fff"/><use href="#wf-inner" fill="none" stroke="#393c48" stroke-width="1.4"/></g>
+<use href="#wf-lens" fill="none" stroke="#393c48" stroke-width="3.9" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</g>
+<g aria-hidden="true">
+<use href="#wf-d3" fill="#272240" fill-opacity=".2" mask="url(#wf-rev)"/>
+<use href="#wf-d4" fill="none" stroke="#393c48" stroke-width="3.2699999809265137"/>
+<use href="#wf-d3" fill="none" stroke="#393c48" stroke-width="4.380000114440918"/>
+<use href="#wf-d5" fill="none" stroke="#393c48" stroke-width="3.0199999809265137"/>
+</g>
+</svg>
+<!-- WINDOW-FRAME:END -->
+            </div>
+
+            <button class="shade-grip" type="button" aria-label="Window shade" aria-pressed="false"></button>
+            <button class="call-button" type="button" aria-label="Call button — tap for a fun fact about Raine" title="Call button — tap for a fun fact about Raine">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 19c1.2-3.4 3.7-5 6.5-5s5.3 1.6 6.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <div class="cabin-sign">
+              <div class="seatbelt-sign" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="currentColor">
+                  <rect x="0.5" y="14" width="8" height="4" rx="1"/>
+                  <path fill-rule="evenodd" d="M7 12h10.5l3 4-3 4H7ZM10.5 14.6v2.8H15v-2.8Z"/>
+                  <rect x="15.5" y="9" width="10.5" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="23" cy="16" r="1.4"/>
+                  <rect x="26" y="14" width="5.5" height="4" rx="1"/>
+                </svg>
+                <span>FASTEN<br>SEAT BELT</span>
+              </div>
+              <p class="cabin-fact" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <figcaption class="flight-caption"><span>GVA → LHR → HKG</span></figcaption>
+        </figure>
+
+        <div class="notes">
+          <section class="flight-note note-alps" id="note-alps" data-note="alps">
+            <p class="note-kicker">01 · The Alps</p>
+            <h2>I love being<br>in the mountains.</h2>
+            <p class="note-body">There’s something about being surrounded by huge peaks that makes everyday worries feel much smaller.</p>
+          </section>
+          <section class="flight-note note-london" data-note="london">
+            <p class="note-kicker">02 · London</p>
+            <h2>I work as a<br>data scientist.</h2>
+            <p class="note-body">I enjoy traditional machine learning, especially understanding a complicated model and explaining it clearly to other people.</p>
+          </section>
+          <section class="flight-note note-hongkong" data-note="hongkong">
+            <p class="note-kicker">03 · Hong Kong</p>
+            <h2>I grew up<br>in Hong Kong.</h2>
+            <p class="note-body">My dad used to ask whether I knew how planes fly. Years later, I studied aeronautical engineering at Imperial. Data science came after an elective I enjoyed and did well in.</p>
+          </section>
+          <section class="flight-note note-food" data-note="food">
+            <p class="note-kicker">04 · At the counter</p>
+            <h2>I’ll travel<br>for a good meal.</h2>
+            <p class="note-body">I love eating at the counter, especially when I’m dining alone. There’s always something to watch, and no company required.</p>
+          </section>
+          <section class="flight-note note-ski" data-note="ski">
+            <p class="note-kicker">05 · On the slopes</p>
+            <h2>I love everything<br>about skiing.</h2>
+            <p class="note-body">The mountains, the people, the adrenaline, and being a little scared. It’s the easiest way for me to forget everyday stress.</p>
+          </section>
+          <section class="flight-note note-seaside" data-note="seaside">
+            <p class="note-kicker">06 · Countryside &amp; sea</p>
+            <h2>I’m happiest<br>outdoors.</h2>
+            <p class="note-body">The countryside, mountains, or sea. I don’t need to do anything ambitious — a good view is enough.</p>
+          </section>
+          <section class="flight-note note-japan" data-note="japan">
+            <p class="note-kicker">07 · Japan</p>
+            <h2>Japan is full of<br>happy memories.</h2>
+            <p class="note-body">Family trips, my first time skiing, and long meals together. I also lived there for a couple of months. My mum was learning Japanese while she was pregnant with me.</p>
+          </section>
+          <section class="flight-note note-next" data-note="epilogue">
+            <p class="note-kicker">08 · Next stop</p>
+            <h2>Thanks for flying<br>with me.</h2>
+            <p class="note-body">That’s me. Say hello on <a href="https://www.linkedin.com/in/wongraine/">LinkedIn</a>, or have a look at what I’m building on <a href="https://github.com/rainewongg">GitHub</a>.</p>
+          </section>
+        </div>
+
+        <a class="scroll-cue" href="#note-alps"><span>Scroll to fly</span><b aria-hidden="true">↓</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <a class="footer-name" href="#top">Raine<span>.</span></a>
+    <p>Thanks for stopping by.<br><button class="serious-button" type="button">Why so serious?</button></p>
+    <div class="footer-links">
+      <a href="https://github.com/rainewongg">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/wongraine/">LinkedIn ↗</a>
+    </div>
+    <span class="footer-note">Made for wherever’s next.</span>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

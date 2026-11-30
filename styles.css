@@ -1,0 +1,1434 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
+:root {
+  --paper: #f5f2eb;
+  --paper-light: #fbfaf6;
+  --ink: #142c40;
+  --muted: #61707a;
+  --brown: #8c6446;
+  --line: rgba(20, 44, 64, .18);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --page: min(1280px, calc(100vw - 96px));
+  --stage-gap: 52px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+::selection {
+  color: var(--paper-light);
+  background: var(--brown);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 6px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  left: 20px;
+  top: 12px;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: white;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ==========================================================================
+   Site header
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  z-index: 3;
+  width: var(--page);
+  height: 110px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 35px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.wordmark span,
+h1 span,
+.footer-name span {
+  color: var(--brown);
+}
+
+.header-note {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.header-note i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brown);
+}
+
+.card-open {
+  justify-self: center;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.card-open:hover {
+  border-color: var(--brown);
+  color: var(--brown);
+}
+
+/* ==========================================================================
+   Name card (dialog)
+   ========================================================================== */
+
+.card-dialog {
+  width: min(540px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.card-dialog::backdrop {
+  background: rgba(20, 44, 64, .35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.card-dialog[open] {
+  animation: card-in .26s ease-out;
+}
+
+/* Keep the story still while the card is open. */
+html:has(dialog:modal),
+html.modal-open {
+  overflow: hidden;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.98);
+  }
+}
+
+.card-close {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: 34px;
+  height: 34px;
+  padding: 0 0 2px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.card-close:hover {
+  border-color: var(--brown);
+  color: var(--brown);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  aspect-ratio: 1.65;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-light);
+  box-shadow: 0 30px 80px rgba(20, 44, 64, .25), 0 2px 6px rgba(20, 44, 64, .08);
+}
+
+.card-body {
+  min-width: 0;
+}
+
+.card-monogram {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.card-monogram span,
+.card-name span {
+  color: var(--brown);
+}
+
+.card-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 36px;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+.card-role {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.card-rule {
+  height: 0;
+  margin: 18px 0 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.card-links {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-links li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: baseline;
+}
+
+.card-label {
+  color: var(--brown);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.card-links a {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.card-links a:hover {
+  color: var(--brown);
+}
+
+.card-qr {
+  margin: 0;
+  text-align: center;
+}
+
+.card-qr svg {
+  display: block;
+  width: 96px;
+  height: 96px;
+  fill: var(--ink);
+}
+
+.card-qr figcaption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .card {
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+    gap: 16px;
+    padding: 24px 22px;
+  }
+
+  .card-name {
+    font-size: 32px;
+  }
+
+  .card-qr {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .card-qr svg {
+    width: 88px;
+    height: 88px;
+  }
+
+  .card-qr figcaption {
+    margin: 0;
+  }
+}
+
+/* ==========================================================================
+   Journey rail
+   ========================================================================== */
+
+.journey-rail {
+  position: fixed;
+  z-index: 5;
+  right: 18px;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.journey-code {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.journey-track {
+  width: 1px;
+  height: 105px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.journey-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--brown);
+  transform: translateY(calc(-100% + var(--journey-progress, 0%)));
+}
+
+.journey-chapter {
+  min-height: 105px;
+  font-size: 10px;
+  letter-spacing: .16em;
+  writing-mode: vertical-rl;
+}
+
+/* ==========================================================================
+   Hero: sticky stage
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  width: var(--page);
+  height: 1450vh;
+  min-height: 6500px;
+  margin: auto;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 600px;
+  padding: 65px 0 82px;
+  display: grid;
+  grid-template-columns: .92fr 1.08fr;
+  align-items: center;
+  gap: var(--stage-gap);
+  overflow: hidden;
+}
+
+/* ---- Intro copy ---- */
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 45px;
+  opacity: var(--intro-opacity, 1);
+  translate: 0 var(--intro-y, 0px);
+}
+
+.eyebrow {
+  margin: 0 0 25px;
+  color: var(--brown);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 42px -8px;
+  font-family: var(--serif);
+  font-size: clamp(100px, 11.4vw, 174px);
+  font-weight: 400;
+  letter-spacing: -.075em;
+  line-height: .85;
+}
+
+.hero-intro {
+  max-width: 470px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.hero-links {
+  display: flex;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.hero-links a {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-links a span {
+  margin-left: 15px;
+  color: var(--brown);
+}
+
+/* Once the intro has faded, keep its links from catching stray clicks. */
+.hero.is-away .hero-links {
+  visibility: hidden;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 0;
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: var(--cue-opacity, 1);
+}
+
+.scroll-cue b {
+  color: var(--brown);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.hero.is-away .scroll-cue {
+  visibility: hidden;
+}
+
+/* ==========================================================================
+   Aircraft window
+   ========================================================================== */
+
+.window-figure {
+  justify-self: end;
+  width: min(100%, 590px, calc((100vh - 180px) * .67));
+  margin: 0;
+  scale: var(--stage-scale, 1);
+  translate: var(--stage-x, 0px) var(--stage-y, 0px);
+  transform-origin: center;
+}
+
+.window {
+  /* 0 = shade fully open, 1 = fully closed. Driven by script.js. */
+  --shade: 0;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1328 / 1980;
+  perspective: 1000px;
+  container: win / inline-size;
+
+  /* Shade geometry in frame viewBox units (1328 x 1980); one source for the SVG and the grip. */
+  --shade-travel: 1385;       /* how far the shade drops at --shade: 1 */
+  --shade-turn: 15;           /* degrees clockwise at --shade: 1, about the lip's lower-line midpoint */
+  --shade-pivot-x: 701.2;
+  --shade-pivot-y: 315.3;
+  --shade-handle-shift: 62;  /* how far the handle slides along the lip by --shade: 1 (handle is ~278 wide) */
+  --shade-lip-angle: -6.96;   /* lip direction at the handle, degrees (up to the right) */
+  --shade-handle-x: 592;      /* centre of the drawn handle when open */
+  --shade-handle-y: 262.5;
+  transform: translate3d(0, var(--scene-scroll, 0px), 0);
+}
+
+.js .window {
+  --shade: 1;
+}
+
+.window-tilt {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(var(--peek-y, 0deg)) rotateY(var(--peek-x, 0deg));
+  transition: transform .14s ease-out;
+}
+
+.window-view {
+  /* The full window box; the clip follows the glass opening of the frame artwork. */
+  position: absolute;
+  inset: 0;
+  background: var(--paper-light);
+  clip-path: polygon(52.834% 18.409%, 57.088% 18.82%, 61.177% 19.709%, 65.011% 21.014%, 68.497% 22.701%, 71.538% 24.739%, 74.082% 27.064%, 76.156% 29.591%, 77.833% 32.249%, 79.174% 34.991%, 80.232% 37.788%, 81.077% 40.618%, 81.752% 43.469%, 82.254% 46.335%, 82.599% 49.212%, 82.745% 52.096%, 82.696% 54.982%, 82.492% 57.865%, 82.078% 60.738%, 81.482% 63.597%, 80.727% 66.438%, 79.742% 69.247%, 78.476% 72.005%, 76.884% 74.686%, 74.881% 77.238%, 72.355% 79.572%, 69.25% 81.563%, 65.618% 83.103%, 61.607% 84.136%, 57.379% 84.654%, 53.081% 84.664%, 48.84% 84.191%, 44.758% 83.287%, 40.908% 82.003%, 37.372% 80.361%, 34.257% 78.375%, 31.64% 76.087%, 29.52% 73.577%, 27.828% 70.924%, 26.475% 68.185%, 25.385% 65.393%, 24.506% 62.568%, 23.818% 59.719%, 23.325% 56.851%, 23.014% 53.973%, 22.913% 51.087%, 22.977% 48.201%, 23.146% 45.317%, 23.507% 42.442%, 24.066% 39.58%, 24.792% 36.735%, 25.749% 33.921%, 27.029% 31.167%, 28.711% 28.511%, 30.871% 26.018%, 33.56% 23.768%, 36.762% 21.844%, 40.393% 20.302%, 44.353% 19.18%, 48.541% 18.531%);
+  translate: 0 var(--view-scroll, 0px);
+}
+
+.window-frame,
+.window-wing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.window-wing {
+  object-fit: contain;
+}
+
+/* Frame artwork (inline SVG). --shade: 0 = open, 1 = closed. */
+.window-frame {
+  z-index: 3;
+}
+
+.window-frame * {
+  pointer-events: none; /* the artwork is decorative; .shade-grip is the control */
+}
+
+.shade-body {
+  transform:
+    translateY(calc(var(--shade, 0) * var(--shade-travel) * 1px))
+    rotate(calc(var(--shade, 0) * var(--shade-turn) * 1deg));
+  transform-box: view-box;
+  transform-origin: calc(var(--shade-pivot-x) * 1px) calc(var(--shade-pivot-y) * 1px);
+  will-change: transform;
+}
+
+/* The handle also slides along the lip (the rotations cancel, leaving a pure shift). */
+.shade-handle {
+  transform:
+    rotate(calc(var(--shade-lip-angle) * 1deg))
+    translateX(calc(var(--shade, 0) * var(--shade-handle-shift) * 1px))
+    rotate(calc(var(--shade-lip-angle) * -1deg));
+}
+
+/* HTML button laid over the drawn handle. Without trig functions it follows the
+   straight-down travel only; with them it also follows the rotation and the slide. */
+.shade-grip {
+  position: absolute;
+  z-index: 4;
+  left: calc(var(--shade-handle-x) * 100% / 1328);
+  top: calc((var(--shade-handle-y) + var(--shade, 0) * var(--shade-travel)) * 100% / 1980);
+  width: max(25.6%, 44px);
+  height: max(6.3%, 44px);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate(-50%, -50%);
+}
+
+@supports (top: calc(sin(1deg) * 1px)) {
+  .shade-grip {
+    --a: calc(var(--shade, 0) * var(--shade-turn) * 1deg);
+    --dx: calc(var(--shade-handle-x) + var(--shade, 0) * var(--shade-handle-shift) * cos(var(--shade-lip-angle) * 1deg) - var(--shade-pivot-x));
+    --dy: calc(var(--shade-handle-y) + var(--shade, 0) * var(--shade-handle-shift) * sin(var(--shade-lip-angle) * 1deg) - var(--shade-pivot-y));
+    left: calc((var(--shade-pivot-x) + var(--dx) * cos(var(--a)) - var(--dy) * sin(var(--a))) * 100% / 1328);
+    top: calc((var(--shade-pivot-y) + var(--dx) * sin(var(--a)) + var(--dy) * cos(var(--a)) + var(--shade, 0) * var(--shade-travel)) * 100% / 1980);
+  }
+}
+
+.shade-grip:active {
+  cursor: grabbing;
+}
+
+.shade-grip:focus-visible {
+  outline: 3px solid #2f6df6;
+  outline-offset: -3px;
+}
+
+/* ---- Panoramic vistas (Alps, London, Hong Kong) ---- */
+
+.window-scenery {
+  position: absolute;
+  inset: -0.76%;
+  animation: scenery-bank 12s ease-in-out infinite;
+}
+
+.vistas {
+  position: absolute;
+  inset: 0;
+  transition: opacity .3s ease;
+}
+
+.vista {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  opacity: 0;
+  filter: contrast(1.3);
+  will-change: transform, translate, opacity;
+  animation: vista-drift 48s ease-in-out infinite alternate;
+}
+
+.vista-alps {
+  opacity: var(--alps-op, 1);
+  translate: var(--alps-shift, 0%) 0;
+}
+
+.vista-london {
+  opacity: var(--london-op, 0);
+  translate: var(--london-shift, 0%) 0;
+  animation-delay: -16s;
+}
+
+.vista-hk {
+  opacity: var(--hk-op, 0);
+  translate: var(--hk-shift, 0%) 0;
+  animation-delay: -32s;
+}
+
+/* ---- Still scenes (food, ski, seaside, Japan) ---- */
+
+.scene {
+  position: absolute;
+  left: 3%;
+  top: 3%;
+  z-index: 1;
+  width: 94%;
+  height: 94%;
+  object-fit: cover;
+  background: var(--paper-light);
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+
+.scene.visible {
+  opacity: 1;
+  transition: opacity .45s ease .12s;
+}
+
+.hero.is-still .vistas {
+  opacity: 0;
+}
+
+/* ---- Wing ---- */
+
+.window-wing {
+  left: -4.52%;
+  top: 7.7%;
+  z-index: 2;
+  width: 109.04%;
+  height: 109.04%;
+  transform-origin: 82% 82%;
+  translate: 0 var(--wing-scroll, 0px);
+  rotate: var(--wing-bank, 0deg);
+  transition: opacity .22s ease;
+  will-change: transform;
+  animation: wing-flex 9s ease-in-out infinite;
+}
+
+.hero.is-still .window-wing {
+  opacity: 0;
+}
+
+/* ---- Ambient motion ---- */
+
+@keyframes vista-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-4%); }
+}
+
+@keyframes scenery-bank {
+  0%, 100% { transform: translateY(-4px) rotate(-.45deg) scale(1.04); }
+  50% { transform: translateY(9px) rotate(.55deg) scale(1.04); }
+}
+
+@keyframes wing-flex {
+  0%, 100% { transform: translateY(0) rotate(-.25deg) scaleY(1); }
+  17% { transform: translateY(-3px) rotate(-.1deg) scaleY(1.002); }
+  23% { transform: translateY(-10px) rotate(.65deg) scaleY(1.008); }
+  31% { transform: translateY(-5px) rotate(.2deg) scaleY(1.004); }
+  47% { transform: translateY(4px) rotate(-.45deg) scaleY(.997); }
+  55% { transform: translateY(-2px) rotate(.25deg) scaleY(1.002); }
+  63% { transform: translateY(-13px) rotate(.9deg) scaleY(1.01); }
+  70% { transform: translateY(-6px) rotate(.3deg) scaleY(1.004); }
+  82% { transform: translateY(2px) rotate(-.4deg) scaleY(.998); }
+}
+
+.flight-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  padding: 0 28px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Call button and cabin sign
+   ========================================================================== */
+
+.call-button {
+  position: absolute;
+  z-index: 4;
+  right: 5%;
+  bottom: 4.5%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(16, 43, 63, .35);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #4a545d, #232b32 72%);
+  color: #aab5bc;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, .12),
+    inset 0 -4px 6px rgba(0, 0, 0, .5),
+    0 4px 10px rgba(16, 43, 63, .28);
+  cursor: pointer;
+  transition: color .3s;
+}
+
+.call-button::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #79848d, #4c565f 55%, #333c44 90%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, .22),
+    inset 0 -3px 5px rgba(0, 0, 0, .45),
+    0 1px 2px rgba(0, 0, 0, .4);
+  transition: background .3s, box-shadow .3s;
+}
+
+.call-button svg {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.call-button:active::before {
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .5), 0 1px 1px rgba(0, 0, 0, .3);
+}
+
+.call-button.lit {
+  color: #5a3708;
+}
+
+.call-button.lit::before {
+  background: radial-gradient(circle at 36% 30%, #ffe4a8, #ffb648 55%, #e08f1f 92%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, .55),
+    inset 0 -3px 5px rgba(122, 62, 0, .35),
+    0 0 14px 3px rgba(255, 182, 72, .5);
+}
+
+.call-button:focus-visible {
+  outline-offset: 3px;
+}
+
+.cabin-sign {
+  position: absolute;
+  z-index: 4;
+  right: 5%;
+  bottom: calc(4.5% + 60px);
+  max-width: 92%;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  border: 1px solid #363d43;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #23282d, #14181c 60%);
+  color: #f5b45a;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, .06),
+    inset 0 -2px 4px rgba(0, 0, 0, .4),
+    0 5px 14px rgba(16, 43, 63, .35);
+  opacity: 0;
+  translate: 0 6px;
+  pointer-events: none;
+  transition: opacity .55s ease, translate .55s ease;
+}
+
+.cabin-sign.visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.seatbelt-sign {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+
+.seatbelt-sign svg {
+  width: 24px;
+  height: 24px;
+}
+
+.seatbelt-sign span {
+  color: #e8e4da;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.5;
+}
+
+.cabin-fact {
+  max-width: 230px;
+  margin: 0;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid rgba(245, 180, 90, .22);
+  color: #e8e4da;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* Narrow window (phones, short laptop screens): stack the sign and keep it inside the shell. */
+@container win (max-width: 340px) {
+  .cabin-sign {
+    left: 50%;
+    right: auto;
+    width: 100%;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    translate: -50% 6px;
+  }
+
+  .cabin-sign.visible {
+    translate: -50% 0;
+  }
+
+  .seatbelt-sign {
+    justify-content: center;
+    padding-bottom: 8px;
+  }
+
+  .cabin-fact {
+    max-width: none;
+    justify-content: center;
+    padding: 10px 18px 12px;
+    border-left: 0;
+    border-top: 1px solid rgba(245, 180, 90, .22);
+    font-size: 12.5px;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   Chapter notes
+   ========================================================================== */
+
+.notes {
+  display: contents;
+}
+
+.flight-note {
+  /* --x is the note's left offset; its width never reaches the window column. */
+  --x: 0%;
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  max-width: calc((100% - var(--stage-gap)) * .46 - var(--x));
+  opacity: 0;
+  translate: 0 15px;
+  pointer-events: none;
+  transition: opacity .22s ease, translate .22s ease;
+}
+
+.flight-note.visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.note-alps { bottom: 18%; }
+.note-london { --x: 5%; top: 22%; }
+.note-hongkong { --x: 2%; top: 43%; }
+.note-food { --x: 6%; top: 27%; }
+.note-ski { bottom: 19%; }
+.note-seaside { --x: 5%; top: 28%; }
+.note-japan { --x: 4%; top: 38%; }
+.note-next { --x: 4%; top: 36%; }
+
+.note-kicker {
+  margin: 0;
+  color: var(--brown);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+
+.flight-note h2 {
+  margin: 18px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.note-body {
+  max-width: min(390px, 100%);
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* The closing note is the only one with links, so it alone takes clicks. */
+.note-next {
+  visibility: hidden;
+  transition: opacity .22s ease, translate .22s ease, visibility 0s .22s;
+}
+
+.note-next.visible {
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .22s ease, translate .22s ease;
+}
+
+.note-body a {
+  border-bottom: 1px solid var(--brown);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.note-body a:hover {
+  color: var(--brown);
+}
+
+/* ==========================================================================
+   Footer and toast
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  padding: 75px max(48px, calc((100vw - 1280px) / 2));
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.footer-name {
+  font-family: var(--serif);
+  font-size: 46px;
+  line-height: 1;
+}
+
+.site-footer p {
+  margin: 0;
+  color: #b9c2c9;
+  font-size: 13px;
+}
+
+.serious-button {
+  padding: 3px 0;
+  border: 0;
+  border-bottom: 1px solid #c8aa91;
+  background: none;
+  color: #c8aa91;
+  font-family: var(--serif);
+  font-style: italic;
+  cursor: pointer;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 25px;
+  font-size: 12px;
+}
+
+.footer-note {
+  position: absolute;
+  left: max(48px, calc((100vw - 1280px) / 2));
+  bottom: 32px;
+  color: #8c9ba6;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.toast {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 30px;
+  padding: 12px 22px;
+  border: 1px solid var(--line);
+  background: var(--paper-light);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-style: italic;
+  box-shadow: 0 10px 40px rgba(20, 44, 64, .15);
+  opacity: 0;
+  transform: translate(-50%, 25px);
+  pointer-events: none;
+  transition: opacity .25s, transform .25s;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 1000px) {
+  :root {
+    --page: calc(100vw - 56px);
+  }
+
+  .header-note,
+  .journey-rail {
+    display: none;
+  }
+
+  .site-header {
+    grid-template-columns: 1fr auto;
+  }
+
+  .hero-intro {
+    font-size: 16px;
+  }
+
+  .site-footer {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .footer-note {
+    left: 28px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --page: calc(100vw - 40px);
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  .site-header {
+    height: 80px;
+  }
+
+  .wordmark {
+    font-size: 29px;
+  }
+
+  /* Stage becomes a single column: eyebrow, name, window, intro, links. */
+  .hero {
+    min-height: 6000px;
+  }
+
+  .stage {
+    height: 100svh;
+    min-height: min(620px, 100svh);
+    padding: 30px 0 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-copy > * {
+    opacity: var(--intro-opacity, 1);
+  }
+
+  .eyebrow {
+    order: 0;
+    align-self: flex-start;
+    margin-bottom: 20px;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  h1 {
+    order: 1;
+    align-self: flex-start;
+    margin-bottom: 10px;
+    font-size: clamp(88px, 30vw, 130px);
+  }
+
+  .window-figure {
+    order: 2;
+    position: relative;
+    width: min(82%, calc((100svh - 300px) * .67));
+    margin: 12px auto 0;
+  }
+
+  .hero-intro {
+    order: 3;
+    max-width: 100%;
+    margin-top: 24px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .hero-links {
+    order: 4;
+    align-self: flex-start;
+    gap: 24px;
+    margin-top: 22px;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .flight-caption {
+    padding: 0 18px;
+    font-size: 10px;
+    opacity: var(--intro-opacity, 1);
+  }
+
+  .flight-note {
+    --x: 0%;
+    left: 0;
+    top: auto;
+    bottom: 3.5%;
+    width: 100%;
+    max-width: none;
+  }
+
+  .flight-note h2 {
+    font-size: 32px;
+  }
+
+  .note-body {
+    max-width: 330px;
+    font-size: 14px;
+  }
+
+  /* The window is scaled up by script.js; the sign stacks via the container query above. */
+  .call-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .call-button::before {
+    inset: 5px;
+  }
+
+  .call-button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    padding: 50px 20px 70px;
+  }
+
+  .site-footer p {
+    text-align: right;
+  }
+
+  .footer-links {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .footer-note {
+    left: 20px;
+    bottom: 25px;
+  }
+}
+
+/* Short phones (iPhone SE and similar): tighten the stack so the intro and every note fit. */
+@media (max-width: 720px) and (max-height: 700px) {
+  .stage {
+    padding: 16px 0 24px;
+  }
+
+  .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    margin-bottom: 4px;
+    font-size: clamp(64px, 20vw, 96px);
+  }
+
+  .window-figure {
+    width: min(62%, calc((100svh - 360px) * .67));
+    margin-top: 6px;
+  }
+
+  .hero-intro {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .hero-links {
+    margin-top: 14px;
+  }
+
+  .flight-note h2 {
+    margin-top: 10px;
+    font-size: 28px;
+  }
+
+  .note-body {
+    max-width: 340px;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}
+
+/* ==========================================================================
+   No JavaScript: a plain page, with the window open on the Alps
+   ========================================================================== */
+
+.no-js .hero {
+  height: auto;
+  min-height: 0;
+}
+
+.no-js .stage {
+  position: static;
+  height: auto;
+  min-height: 0;
+  padding: 40px 0 70px;
+  overflow: clip;
+}
+
+.no-js .notes {
+  display: grid;
+  grid-column: 1 / -1;
+  order: 5;
+  gap: 56px;
+  margin-top: 48px;
+}
+
+.no-js .flight-note {
+  position: static;
+  max-width: none;
+  opacity: 1;
+  translate: none;
+  pointer-events: auto;
+}
+
+.no-js .note-next {
+  visibility: visible;
+}
+
+/* Controls that need JavaScript stay out of a no-JS page. */
+.no-js .scroll-cue,
+.no-js .card-open,
+.no-js .call-button,
+.no-js .shade-grip,
+.no-js .serious-button {
+  display: none;
+}
+
+.no-js .window-figure {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Print: the static stacked page, shade open
+   ========================================================================== */
+
+@media print {
+  .hero {
+    height: auto;
+    min-height: 0;
+  }
+
+  .stage {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: 24px 0;
+    overflow: visible;
+  }
+
+  .notes {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 28px;
+    margin-top: 24px;
+  }
+
+  .flight-note {
+    position: static;
+    max-width: none;
+    opacity: 1 !important;
+    visibility: visible !important;
+    translate: none;
+  }
+
+  .hero-copy > *,
+  .hero-copy {
+    opacity: 1 !important;
+    translate: none;
+  }
+
+  .window-figure {
+    scale: none;
+    translate: none;
+  }
+
+  .window {
+    --shade: 0 !important;
+    transform: none;
+  }
+
+  .vista-alps { opacity: 1 !important; translate: 0 0 !important; }
+  .vista-london,
+  .vista-hk { opacity: 0 !important; }
+
+  .site-header .header-note,
+  .card-open,
+  .journey-rail,
+  .scroll-cue,
+  .call-button,
+  .cabin-sign,
+  .shade-grip,
+  .serious-button,
+  .toast {
+    display: none !important;
+  }
+
+  .hero.is-away .hero-links {
+    visibility: visible;
+  }
+
+  .site-footer {
+    background: none;
+    color: var(--ink);
+    border-top: 1px solid var(--line);
+  }
+
+  .site-footer p,
+  .footer-note {
+    color: var(--muted);
+  }
+}
+
+/* ==========================================================================
+   Reduced motion: the scroll-driven story stays; ambient movement goes
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .window-scenery,
+  .vista,
+  .window-wing,
+  .card-dialog[open] {
+    animation: none;
+  }
+
+  .window-tilt {
+    transition: none;
+  }
+
+  .flight-note {
+    translate: none;
+  }
+}
