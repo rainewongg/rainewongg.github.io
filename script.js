@@ -420,11 +420,14 @@
     const cabinSign = $('.cabin-sign');
     const cabinFact = $('.cabin-fact');
     const CABIN_FACTS = [
-      'Before aeronautical engineering, I aspired to be a dentist.',
-      'I happily dine alone — the restaurant counter is the best seat in the house.',
-      'I smile even when I’m being told off. Why so serious?',
-      'I studied aeronautical engineering at Imperial before data science.',
-      'I prefer traditional machine learning — and explaining complicated models clearly.',
+      "Before aeronautical engineering, I aspired to be a dentist.",
+      "A flight out of Sapporo once turned back in heavy snow. Bonus week of snow, no school.",
+      "At the counter I go omakase: the chef serves whatever is freshest that day.",
+      "I smile even when I’m being told off. Why so serious?",
+      "I’m better at theory than at practical things.",
+      "I’ve lost count of the countries I’ve visited, but my Google Maps list never ends.",
+      "If the restaurant is only meh, I’d rather cook at home.",
+      "I’ve skied the French Alps and most of northern Japan’s resorts, though not Niseko.",
     ];
 
     if (callButton && cabinSign && cabinFact) {
